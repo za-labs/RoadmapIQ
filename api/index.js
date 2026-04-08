@@ -52,10 +52,6 @@ function stripCustomers(features) {
   return features.map(({ customers, ...rest }) => rest);
 }
 
-    dataset = parse(req.file.buffer.toString('utf8'), { columns: true, skip_empty_lines: true, trim: true });
-    res.json({ success: true, rowCount: dataset.length });
-  } catch (e) { res.status(500).json({ error: e.message }); }
-});
 
 app.post('/api/roadmap', (req, res) => {
   try {
@@ -342,3 +338,5 @@ Guidelines:
     res.json({ summary: resp.content[0].text });
   } catch(e) { res.status(500).json({ error: e.message }); }
 });
+
+export default app;
